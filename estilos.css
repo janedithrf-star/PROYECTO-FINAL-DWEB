@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Portafolio Web Interactivo - Matemáticas</title>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido al Portafolio Educativo de Matemáticas</h1>
+        <nav>
+            <ul>
+                <li><a href="js/suma.html">Suma</a></li>
+                <li><a href="js/area.html">Área</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>¿Qué aprenderás?</h2>
+        <p>Aquí encontrarás recursos interactivos para aprender sobre suma y área.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portafolio Educativo</p>
+    </footer>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

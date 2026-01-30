@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figuras Geométricas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .form-section {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-section">
+        <h2>Calculadora de Figuras Geométricas</h2>
+
+        <label for="figura">Selecciona una figura:</label>
+        <select id="figura">
+            <option value="circulo">Círculo</option>
+            <option value="cuadrado">Cuadrado</option>
+            <option value="triangulo">Triángulo</option>
+            <option value="rectangulo">Rectángulo</option>
+        </select>
+
+        <div id="parametros"></div>
+
+        <button onclick="calcular()">Calcular</button>
+
+        <h3>Resultados:</h3>
+        <div id="resultado"></div>
+    </div>
+<footer>
+        <a href="../ejercicio.html">Volver</a>
+</footer>
+    <script>
+        document.getElementById('figura').addEventListener('change', function() {
+            const figura = this.value;
+            let html = '';
+            if (figura === 'circulo') {
+                html = `<label for="radio">Introduce el radio:</label>
+                        <input type="number" id="radio" placeholder="Radio">`;
+            } else if (figura === 'cuadrado') {
+                html = `<label for="lado">Introduce el lado:</label>
+                        <input type="number" id="lado" placeholder="Lado">`;
+            } else if (figura === 'triangulo') {
+                html = `<label for="base">Introduce la base:</label>
+                        <input type="number" id="base" placeholder="Base">
+                        <label for="altura">Introduce la altura:</label>
+                        <input type="number" id="altura" placeholder="Altura">`;
+            } else if (figura === 'rectangulo') {
+                html = `<label for="base">Introduce la base:</label>
+                        <input type="number" id="base" placeholder="Base">
+                        <label for="altura">Introduce la altura:</label>
+                        <input type="number" id="altura" placeholder="Altura">`;
+            }
+            document.getElementById('parametros').innerHTML = html;
+        });
+
+        function calcular() {
+            const figura = document.getElementById('figura').value;
+            let resultado = '';
+
+            if (figura === 'circulo') {
+                const radio = parseFloat(document.getElementById('radio').value);
+                const area = Math.PI * Math.pow(radio, 2);
+                resultado = `Área del círculo: ${area.toFixed(2)}`;
+            } 
+            else if (figura === 'cuadrado') {
+                const lado = parseFloat(document.getElementById('lado').value);
+                const area = Math.pow(lado, 2);
+                resultado = `Área del cuadrado: ${area.toFixed(2)}`;
+            } 
+            else if (figura === 'triangulo') {
+                const base = parseFloat(document.getElementById('base').value);
+                const altura = parseFloat(document.getElementById('altura').value);
+                const area = (base * altura) / 2;
+                resultado = `Área del triángulo: ${area.toFixed(2)}`;
+            } 
+            else if (figura === 'rectangulo') {
+                const base = parseFloat(document.getElementById('base').value);
+                const altura = parseFloat(document.getElementById('altura').value);
+                const area = base * altura;
+                resultado = `Área del rectángulo: ${area.toFixed(2)}`;
+            } 
+
+            document.getElementById('resultado').innerText = resultado;
+        }
+    </script>
+</body>
+</html>
